@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Felix Corell · Finance · VU Amsterdam</title>
+  <meta name="description" content="Felix Corell, Assistant Professor of Finance at Vrije Universiteit Amsterdam. Research on financial intermediation, monetary policy and financial networks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy: #0B2545; --line: #C9D3DE; --accent: #7FA7D9; --hover: #2F5DAA; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--navy); background: #fff; }
+    a { color: var(--navy); text-decoration: none; border-bottom: 2px solid var(--accent); }
+    a:hover { color: var(--hover); border-bottom-color: var(--hover); }
+    .wrap { display: flex; flex-wrap: wrap; min-height: 100vh; }
+
+    /* Sidebar */
+    aside { flex: 1 1 300px; max-width: 380px; padding: 56px 48px; background: var(--navy); color: #fff;
+             display: flex; flex-direction: column; gap: 32px; }
+    aside img { width: 160px; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+    aside h1 { font-family: 'Space Grotesk', sans-serif; font-size: 56px; line-height: .95; font-weight: 700;
+                margin: 0; letter-spacing: -.03em; }
+    aside p { font-size: 17px; line-height: 1.55; margin: 0; color: #D3DEEB; }
+    .interests { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #B5C4D6; }
+    .interests span:first-child { font-family: 'Space Grotesk', sans-serif; text-transform: uppercase;
+                                   letter-spacing: .08em; font-size: 12px; color: #9DBCE3; }
+    aside nav { display: flex; flex-direction: column; gap: 12px; font-size: 16px; }
+    aside nav a { color: #fff; border-bottom-color: #5E86BF; align-self: flex-start; }
+
+    /* Main column */
+    main { flex: 999 1 560px; min-width: 0; max-width: 900px; padding: 0 64px 96px; }
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; letter-spacing: -.02em; margin: 72px 0 20px; }
+    section:last-child { border-bottom: 1px solid var(--line); }
+    .paper { padding: 24px 0; border-top: 1px solid var(--line); }
+    .paper h3 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; line-height: 1.25; font-weight: 500; margin: 0 0 6px; }
+    .paper h3 a { border: 0; }
+    .authors { font-size: 15px; color: #4A4A4A; margin: 0 0 4px; }
+    .authors a { color: #4A4A4A; border-bottom: 1px solid #BDBDBD; }
+    .note { font-size: 14px; color: #6B6B6B; margin: 0 0 4px; }
+    .links, summary { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 14px; font-weight: 500; margin-top: 10px; }
+    summary { list-style: none; cursor: default; }
+    summary::-webkit-details-marker { display: none; }
+    .abs-btn { font-family: 'Space Grotesk', sans-serif; background: #E4ECF6; padding: 4px 10px; cursor: pointer; }
+    .abs-btn:hover { background: #C9DAF0; }
+    .abs-btn::after { content: " ▾"; }
+    details[open] .abs-btn::after { content: " ▴"; }
+    .abstract { font-size: 16px; line-height: 1.65; color: #222; margin: 16px 0 0; max-width: 680px; }
+    .presented { font-size: 13px; line-height: 1.55; color: #6B6B6B; margin: 12px 0 0; max-width: 680px; }
+
+    /* Phones: sidebar on top, less padding */
+    @media (max-width: 700px) {
+      aside { max-width: none; padding: 40px 24px; }
+      main { padding: 0 24px 64px; }
+      h2 { font-size: 34px; margin-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <img src="felix-corell.jpg" alt="Portrait of Felix Corell">
+    <h1>Felix<br>Corell</h1>
+    <p>Assistant Professor of Finance, Vrije Universiteit Amsterdam.</p>
+    <div class="interests">
+      <span>Research</span>
+      <span>Financial intermediation</span>
+      <span>Monetary policy</span>
+      <span>Financial networks</span>
+    </div>
+    <nav>
+      <a href="https://drive.google.com/file/d/1f3-yoNEpVfim_5E3FCZaKtFfBGMJrtdx/view?usp=sharing">Curriculum vitae ↗</a>
+      <a href="mailto:f.c.corell@vu.nl">f.c.corell@vu.nl</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section>
+      <h2>Working papers</h2>
+
+      <!-- ===== PAPER ===== -->
+      <article class="paper">
+        <h3><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5943814">The Liquidity Promise of QE</a></h3>
+        <p class="authors">with <a href="https://www.ecb.europa.eu/pub/research/authors/profiles/federic-holm-hadulla.en.html">Fédéric Holm-Hadulla</a>, <a href="https://www.matteoleombroni.com/">Matteo Leombroni</a>, <a href="https://sites.google.com/view/liramota">Lira Mota</a> and <a href="https://www.melinapapoutsi.com/">Melina Papoutsi</a></p>
+        <details>
+          <summary><span class="abs-btn">Abstract</span><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5943814">SSRN</a><a href="https://www.suerf.org/publications/suerf-policy-notes-and-briefs/the-liquidity-promise-of-qe/">SUERF Policy Brief</a></summary>
+          <p class="abstract">This paper uses confidential portfolio holdings data to show that corporate quantitative easing (QE) operates primarily through a liquidity demand channel. By acting as a standing buyer, the central bank enhances bond liquidity, raising demand from liquidity-sensitive investors. The impact on prices crucially depends on investor heterogeneity. Mutual funds rebalance toward eligible bonds, while banks and foreign investors are net sellers. As a result, mutual funds amplify the transmission of QE to bond prices. QE mainly compresses the CDS-bond basis with limited effect on default premia. Even during balance sheet unwinding, the implicit liquidity backstop persists, muting quantitative tightening effects.</p>
+        </details>
+      </article>
+
+      <!-- ===== PAPER ===== -->
+      <article class="paper">
+        <h3><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4656963">Drivers of Convenience Yields</a></h3>
+        <p class="authors">with <a href="https://www.ecb.europa.eu/pub/research/authors/profiles/federic-holm-hadulla.en.html">Fédéric Holm-Hadulla</a>, <a href="https://www.matteoleombroni.com/">Matteo Leombroni</a>, <a href="https://sites.google.com/view/liramota">Lira Mota</a> and <a href="https://www.melinapapoutsi.com/">Melina Papoutsi</a></p>
+        <details>
+          <summary><span class="abs-btn">Abstract</span><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4656963">SSRN</a></summary>
+          <p class="abstract">Investors value financial assets for both cash flows and services like liquidity and regulatory benefits. These services give rise to a “convenience yield” — a yield spread between assets with similar cash flows. However, such a residual measure reveals little about the underlying drivers of convenience yields. Using comprehensive bond characteristics and portfolio holdings data on corporate and sovereign bonds in the euro area, we decompose the convenience yield of AAA-rated sovereign bonds into liquidity, duration, risk-based capital value, and collateral components. Our findings show that over the past decade, convenience yields have been primarily driven by insurance companies and pension funds’ preference for bonds with low risk-based capital requirements and high duration – characteristics that help these institutions meet regulatory obligations. Policy-induced shocks to these services significantly impact asset prices and portfolio allocations. These results highlight the importance of asset-specific service flows in bond valuation and monetary policy transmission.</p>
+          <p class="presented">Presented at: ASSA 2021, USC Marshall Junior Finance Conference on Valuations, Chicago Booth Asset Pricing Conference, MIT Sloan Junior Finance Faculty Conference, Safety vs. Liquidity Workshop, ECB, Princeton, Porto University, Federal Reserve, Bocconi-BAFFI-CEPR Asset Pricing Conference, Princeton Macro Finance Conference 2024, MFA 2025, BIS-CEPR-Gerzensee-SFI Conference on Financial Intermediation 2025, SGF 2025 Conference (Zurich), Adam Smith Workshop 2026</p>
+        </details>
+      </article>
+
+      <!-- ===== PAPER ===== -->
+      <article class="paper">
+        <h3><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4946615">Do Reporting Requirements Distort Bank Lending? Evidence from Large-Exposure Thresholds</a></h3>
+        <p class="authors">with <a href="https://www.melinapapoutsi.com/">Melina Papoutsi</a></p>
+        <details>
+          <summary><span class="abs-btn">Abstract</span><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4946615">SSRN</a><a href="https://youtu.be/Iuo7requLQU?si=VFIUjOdIQI-HE_pl">Presentation at the ECB</a></summary>
+          <p class="abstract">Regulators monitor concentration risk by requiring banks to report borrowers with loans exceeding 10% of the bank’s capital. We examine whether this reporting requirement has unintended consequences for the lending behavior of European banks. We find that after a reform that lowered the reporting threshold, banks shift more exposures below it and charge large clients higher interest rates than those just under the threshold. This “large exposure penalty” is stronger for smaller, unrated firms in areas with weaker bank competition. Our findings suggest that banks pass the cost of supervisory reporting onto borrowers with limited alternatives.</p>
+          <p class="presented">Presented at: VU Amsterdam, Columbia Macro Lunch, 11th Workshop on Banks and Financial Markets (IWH Halle), IBEFA Summer Meeting 2023, Brussels EFI Network Workshop 2023, 5th Conference on Contemporary Issues in Banking (St. Andrews), GEA Christmas Meeting 2023 (Mannheim), ASSA 2024, ECB Annual Banking Supervision Research Conference 2024, 12th European Banking Center Conference – 2nd Tilburg Finance Summit, EFiC 2024 Conference in Banking and Corporate Finance, EFA 2024, German Finance Association (DGF) Annual Meeting 2024, ASSA 2025, FYI-IfW Workshop 2025 (Berlin), Goethe University LawFin</p>
+        </details>
+      </article>
+
+      <!-- ===== PAPER ===== -->
+      <article class="paper">
+        <h3><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5379549">Hand-to-Mouth Banks: Deposit Inflows and the Marginal Propensity to Lend</a></h3>
+        <p class="note">Prepared under the 2023 Lamfalussy Fellowship Programme sponsored by the ECB</p>
+        <details>
+          <summary><span class="abs-btn">Abstract</span><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5379549">SSRN</a><a href="https://www.suerf.org/publications/suerf-policy-notes-and-briefs/hand-to-mouth-banks-liquidity-constraints-and-the-marginal-propensity-to-lend/">SUERF Policy Brief</a></summary>
+          <p class="abstract">In modern macroeconomics, the marginal propensity to consume out of transitory income shocks is a central object of interest. This paper empirically explores a parallel concept in banking: the marginal propensity to lend out of unsolicited deposit inflows (MPLD). Using county-level dividend payouts as an instrument for deposit inflows, I estimate the MPLD for U.S. banks and show that before QE, the average bank operated “hand-to-mouth” — it transformed approximately every dollar of deposit inflow into new loans, consistent with tight liquidity constraints. However, since then, the MPLD has dropped to 0.35. Moreover, the MPLD decreases in banks’ cash-to-asset ratio and deposit market power. The findings suggest that the QE-induced abundant reserves regime significantly relaxed liquidity constraints for the majority of banks, but did not eliminate them entirely.</p>
+          <p class="presented">Presented at: VU Amsterdam, ECB, 9th Bristol Workshop on Banking and Financial Intermediation, EFA 2026, University of Bern</p>
+        </details>
+      </article>
+    </section>
+    <section>
+      <h2>Publications</h2>
+
+      <!-- ===== PAPER ===== -->
+      <article class="paper">
+        <h3><a href="https://www.sciencedirect.com/science/article/pii/S0304393222000356">Optimal Bailouts and the Doom Loop with a Financial Network</a></h3>
+        <p class="authors">with <a href="http://www.columbia.edu/~ac3827/">Agostino Capponi</a> and <a href="https://www8.gsb.columbia.edu/faculty/jstiglitz/">Joseph E. Stiglitz</a></p>
+        <p class="note">Journal of Monetary Economics, 2022, Vol. 128, pp. 35–50</p>
+        <details>
+          <summary><span class="abs-btn">Abstract</span><a href="https://www.sciencedirect.com/science/article/pii/S0304393222000356">Journal</a><a href="https://youtu.be/EAxJ2DW0bzk">Video presentation</a></summary>
+          <p class="abstract">Banks usually hold large amounts of domestic public debt which makes them vulnerable to their own sovereign’s default risk. At the same time, governments often resort to costly public bailouts when their domestic banking sector is in trouble. We investigate how the interbank network structure and the distribution of sovereign debt holdings jointly affect the optimal bailout policy in the presence of this “doom loop”. Rescuing banks with high domestic sovereign exposure is optimal if these banks are sufficiently central in the network, even though that requires larger bailout expenditures than rescuing low-exposure banks. Our findings imply that highly central banks can use exposure to their own government as a strategic tool to increase the likelihood of being bailed out. Our model thus illustrates how the “doom loop” exacerbates the “too interconnected to fail” problem in banking.</p>
+          <p class="presented">Presented at: NSE 2019 (Indiana University), SIAM 2019 (Toronto), 9th Workshop on Banks and Financial Markets (Vienna), EEA 2020, 7th International Conference on Sovereign Bond Markets 2020, ASSA 2021, SED 2021, 20th FDIC/JFSR Bank Research Conference, University of Bonn, Aix-Marseille School of Economics, Banco de España, VU Amsterdam, IWH Halle</p>
+        </details>
+      </article>
+    </section>
+    <section>
+      <h2>Work in progress</h2>
+
+      <!-- ===== PAPER ===== -->
+      <article class="paper">
+        <h3>How Do Settlement Frictions Affect Equity-Market Liquidity? Evidence from the U.S. T+1 Reform</h3>
+        <p class="authors">with <a href="https://www.eglekarmaziene.com/">Egle Karmaziene</a> and Senne Grootjen</p>
+      </article>
+
+      <!-- ===== PAPER ===== -->
+      <article class="paper">
+        <h3>Trade, Competition, and Innovation: Evidence from Europe and the US</h3>
+        <p class="authors">with <a href="https://johnfinlay.me/">John Finlay</a> and <a href="https://sites.google.com/view/federicokochen/home">Federico Kochen</a></p>
+      </article>
+    </section>
+  </main>
+</div>
+</body>
+</html>
