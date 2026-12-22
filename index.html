@@ -8,93 +8,81 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     /* Fonts are hosted on this site (no requests to Google). Licences in fonts/. */
-    @font-face { font-family: 'Space Grotesk'; font-weight: 500; font-display: swap; src: url(fonts/space-grotesk-500.woff2) format('woff2'); }
-    @font-face { font-family: 'Space Grotesk'; font-weight: 700; font-display: swap; src: url(fonts/space-grotesk-700.woff2) format('woff2'); }
+    @font-face { font-family: 'Newsreader'; font-weight: 400; font-style: normal; font-display: swap; src: url(fonts/newsreader-400.woff2) format('woff2'); }
+    @font-face { font-family: 'Newsreader'; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/newsreader-400-italic.woff2) format('woff2'); }
+    @font-face { font-family: 'Newsreader'; font-weight: 500; font-style: normal; font-display: swap; src: url(fonts/newsreader-500.woff2) format('woff2'); }
+    @font-face { font-family: 'Newsreader Display'; font-weight: 400; font-display: swap; src: url(fonts/newsreader-display.woff2) format('woff2'); }
     @font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url(fonts/inter-400.woff2) format('woff2'); }
     @font-face { font-family: 'Inter'; font-weight: 500; font-display: swap; src: url(fonts/inter-500.woff2) format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 600; font-display: swap; src: url(fonts/inter-600.woff2) format('woff2'); }
 
-    :root { --navy: #0B2545; --line: #C9D3DE; --accent: #7FA7D9; --hover: #2F5DAA; }
+    :root { --paper: #F7F5F0; --ink: #1A1A1A; --body: #33302B; --muted: #555048; --line: #D9D4C7; --green: #1F4D3A; --green-dark: #0F2E22; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--navy); background: #fff; }
-    a { color: var(--navy); text-decoration: none; border-bottom: 2px solid var(--accent); }
-    a:hover { color: var(--hover); border-bottom-color: var(--hover); }
-    .wrap { display: flex; flex-wrap: wrap; min-height: 100vh; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+    a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { color: var(--green-dark); }
+    .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    .serif { font-family: Newsreader, Georgia, serif; }
 
-    /* Sidebar */
-    aside { flex: 1 1 300px; max-width: 380px; padding: 56px 48px; background: var(--navy); color: #fff;
-             display: flex; flex-direction: column; gap: 32px; }
-    aside img { width: 160px; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
-    aside h1 { font-family: 'Space Grotesk', sans-serif; font-size: 56px; line-height: .95; font-weight: 700;
-                margin: 0; letter-spacing: -.03em; }
-    aside p { font-size: 17px; line-height: 1.55; margin: 0; color: #D3DEEB; }
-    .interests { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #B5C4D6; }
-    .interests span:first-child { font-family: 'Space Grotesk', sans-serif; text-transform: uppercase;
-                                   letter-spacing: .08em; font-size: 12px; color: #9DBCE3; }
-    aside nav { display: flex; flex-direction: column; gap: 12px; font-size: 16px; }
-    aside nav a { color: #fff; border-bottom-color: #5E86BF; align-self: flex-start; }
-    .profiles { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; }
-    .profiles a { color: #D3DEEB; border-bottom: 1px solid #5E86BF; }
-    .profiles a:hover { color: #fff; }
+    /* Intro */
+    .intro { display: flex; gap: 40px; align-items: flex-end; flex-wrap: wrap; padding-top: 88px; }
+    .intro-text { flex: 1 1 380px; }
+    h1 { font-family: 'Newsreader Display', Newsreader, Georgia, serif; font-weight: 400; font-size: 72px; line-height: 1; letter-spacing: -.02em; margin: 0 0 28px; }
+    .bio { font-family: Newsreader, Georgia, serif; font-size: 22px; line-height: 1.5; color: var(--body); margin: 0; }
+    .intro img { width: 180px; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+    .profiles { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 32px 0 0; font-size: 15px; font-weight: 500; }
 
-    /* Wide screens: sidebar stays in view while the papers scroll */
-    @media (min-width: 900px) {
-      aside { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding-top: 48px; padding-bottom: 48px; gap: 28px; }
-    }
-
-    /* Main column */
-    main { flex: 999 1 560px; min-width: 0; max-width: 900px; padding: 0 64px 96px; }
-    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -.01em; margin: 64px 0 16px; }
-    section:last-child { border-bottom: 1px solid var(--line); }
-    .paper { padding: 24px 0; border-top: 1px solid var(--line); }
-    .paper h3 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; line-height: 1.25; font-weight: 500; margin: 0 0 6px; }
-    .paper h3 a { border: 0; }
-    .authors { font-size: 15px; color: #4A4A4A; margin: 0 0 4px; }
-    .authors a { color: #4A4A4A; border-bottom: 1px solid #BDBDBD; }
-    .note { font-size: 14px; color: #6B6B6B; margin: 0 0 4px; }
-    .links, summary { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 14px; font-weight: 500; margin-top: 10px; }
+    /* Papers */
+    main { padding-bottom: 96px; }
+    h2 { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--green); margin: 64px 0 8px; }
+    .paper { padding: 28px 0; border-top: 1px solid var(--line); }
+    .paper h3 { font-family: Newsreader, Georgia, serif; font-size: 26px; line-height: 1.25; font-weight: 500; margin: 0 0 6px; }
+    .paper h3 a { color: var(--ink); text-decoration: none; }
+    .paper h3 a:hover { color: var(--green); }
+    .authors { font-size: 15px; color: var(--muted); margin: 0 0 6px; }
+    .authors a { color: var(--muted); }
+    .note { font-size: 14px; font-style: italic; color: var(--muted); margin: 0 0 6px; }
+    .links, summary { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 14px; font-weight: 500; margin-top: 10px; }
     summary { list-style: none; cursor: default; }
     summary::-webkit-details-marker { display: none; }
-    .abs-btn { font-family: 'Space Grotesk', sans-serif; background: #E4ECF6; padding: 4px 10px; cursor: pointer; }
-    .abs-btn:hover { background: #C9DAF0; }
+    .abs-btn { color: var(--green); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
+    .abs-btn:hover { color: var(--green-dark); }
     .abs-btn::after { content: " ▾"; }
     details[open] .abs-btn::after { content: " ▴"; }
-    .abstract { font-size: 16px; line-height: 1.65; color: #222; margin: 16px 0 0; max-width: 680px; }
-    .presented { font-size: 13px; line-height: 1.55; color: #6B6B6B; margin: 12px 0 0; max-width: 680px; }
+    .abstract { font-family: Newsreader, Georgia, serif; font-size: 18px; line-height: 1.6; color: var(--body); margin: 16px 0 0; padding-left: 18px; border-left: 2px solid var(--green); }
+    .presented { font-size: 13px; line-height: 1.55; color: #6B655A; margin: 12px 0 0; padding-left: 20px; }
 
-    /* Phones: sidebar on top, less padding */
-    @media (max-width: 700px) {
-      aside { max-width: none; padding: 40px 24px; }
-      main { padding: 0 24px 64px; }
-      h2 { font-size: 26px; margin-top: 48px; }
+    /* Phones */
+    @media (max-width: 600px) {
+      h1 { font-size: 52px; margin-bottom: 20px; }
+      .bio { font-size: 19px; }
+      .intro { gap: 24px; padding-top: 48px; }
+      .intro img { width: 120px; }
+      .paper h3 { font-size: 22px; }
     }
   </style>
 </head>
 <body>
-<div class="wrap">
-  <aside>
+<div class="container">
+  <div class="intro">
+    <div class="intro-text">
+      <h1>Felix Corell</h1>
+      <p class="bio">Assistant Professor of Finance at <em>Vrije Universiteit Amsterdam</em>. My research covers financial intermediation, monetary policy and financial networks.</p>
+    </div>
     <img src="felix-corell.jpg" alt="Portrait of Felix Corell">
-    <h1>Felix<br>Corell</h1>
-    <p>Assistant Professor of Finance, Vrije Universiteit Amsterdam.</p>
-    <div class="interests">
-      <span>Research</span>
-      <span>Financial intermediation</span>
-      <span>Monetary policy</span>
-      <span>Financial networks</span>
-    </div>
-    <nav>
-      <a href="https://fifaforell.github.io/academic-cv/Corell_CV.pdf">Curriculum vitae ↗</a>
-      <a href="mailto:f.c.corell@vu.nl">f.c.corell@vu.nl</a>
-    </nav>
-    <div class="profiles">
-      <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=4153425">SSRN</a>
-      <a href="https://vu.nl/en/research/scientists/felix-corell">VU profile</a>
-    </div>
-  </aside>
+  </div>
+  <div class="profiles">
+    <a href="https://fifaforell.github.io/academic-cv/Corell_CV.pdf">Curriculum vitae</a>
+    <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=4153425">SSRN</a>
+    <a href="https://vu.nl/en/research/scientists/felix-corell">VU profile</a>
+    <a href="mailto:f.c.corell@vu.nl">f.c.corell@vu.nl</a>
+  </div>
+</div>
 
-  <main>
+<main class="container">
     <section>
       <h2>Working papers</h2>
 
@@ -171,7 +159,7 @@
         <p class="authors">with <a href="https://johnfinlay.me/">John Finlay</a> and <a href="https://sites.google.com/view/federicokochen/home">Federico Kochen</a></p>
       </article>
     </section>
-  </main>
-</div>
+</main>
+
 </body>
 </html>
